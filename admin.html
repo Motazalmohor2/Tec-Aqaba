@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | Tec Aqaba</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<script>addEventListener("error",function(e){var d=document.getElementById("diag");if(!d)return;var t=e.target;d.hidden=false;
+d.textContent=t&&(t.src||t.href)?"تعذّر تحميل الملف: "+(t.src||t.href).split("/").slice(-2).join("/")+" — تأكد أنك رفعته في المكان الصحيح.":"خطأ في الصفحة: "+(e.message||"")+(e.filename?" ("+e.filename.split("/").pop()+")":"")},true);
+addEventListener("unhandledrejection",function(e){var d=document.getElementById("diag");if(d){d.hidden=false;d.textContent="خطأ: "+((e.reason&&e.reason.message)||e.reason)}});</script>
+</head><body>
+
+<div id="diag" class="diag" hidden></div>
+<section id="login" class="login">
+  <form id="lf" class="box">
+    <h1>لوحة التحكم</h1>
+    <label>البريد الإلكتروني<input name="email" type="email" dir="ltr" required></label>
+    <label>كلمة المرور<input name="pass" type="password" dir="ltr" required></label>
+    <p class="err" id="lerr"></p>
+    <button class="b pri" type="submit">دخول</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <img src="favicon.png" alt="" style="width:34px;height:34px;border-radius:50%"><b>لوحة تحكم <span id="brandT">Tec Aqaba</span></b>
+    <span class="sp"></span>
+    <a class="b" href="index.html" target="_blank">عرض الموقع</a>
+    <button class="b" id="out">خروج</button>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button data-t="services" class="on">الخدمات والمنتجات</button>
+    <button data-t="categories">الأصناف</button>
+    <button data-t="sell">طلبات البيع</button>
+    <button data-t="theme">الثيم والألوان</button>
+    <button data-t="sections">خلفيات الأقسام</button>
+    <button data-t="areas">مناطق التوصيل</button>
+    <button data-t="texts">الهوية والنصوص</button>
+  </nav>
+  <main class="wrapA">
+    <section id="p-services" class="pane on"></section>
+    <section id="p-categories" class="pane"></section>
+    <section id="p-sell" class="pane"></section>
+    <section id="p-theme" class="pane"></section>
+    <section id="p-sections" class="pane"></section>
+    <section id="p-areas" class="pane"></section>
+    <section id="p-texts" class="pane"></section>
+  </main>
+</div>
+
+<div class="mdl" id="md" hidden><div class="sh"><button class="xx" id="mx" aria-label="إغلاق">×</button><h2 id="mt"></h2><form id="mf"></form></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="i18n.js"></script><script src="supabase.js"></script><script src="admin.js"></script>
+</body></html>

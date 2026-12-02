@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{var d=document.documentElement,t=localStorage.getItem("theme");d.dataset.theme=t==="light"?"light":"dark";}catch(e){}</script>
+<title>Tec Aqaba | خدمات تقنية وصيانة كمبيوتر في العقبة</title>
+<meta name="description" content="Tec Aqaba – خدمات تقنية العقبة: صيانة كمبيوتر ولابتوب، تفعيل ويندوز، تثبيت أوفيس، خدمات إلكترونية، واستلام وتسليم أجهزة العقبة.">
+<meta property="og:title" content="Tec Aqaba"><meta property="og:description" content="كل مشاكل التقنية إلها حل. صيانة واستلام وتسليم أجهزة في العقبة."><meta property="og:type" content="website"><meta property="og:image" content="logo.webp"><meta property="og:locale" content="ar_JO">
+<meta name="theme-color" content="#070b1f">
+<link rel="icon" href="favicon.png" type="image/png" id="fav">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ComputerRepair","name":"Tec Aqaba","areaServed":"Aqaba, Jordan","address":{"@type":"PostalAddress","addressLocality":"Aqaba","addressCountry":"JO"}}</script>
+</head><body>
+<header class="nav" id="top"><div class="wrap nav-in">
+  <div class="brand">
+    <a href="#top" class="lg" aria-label="Tec Aqaba"><img id="navLogo" src="logo.webp" alt=""></a>
+    <div class="lt"><a href="#top" class="bn"><b data-brand>Tec Aqaba</b><i data-i18n="nav_sub"></i></a>
+      <div class="soc"><a class="so" data-soc="instagram" target="_blank" rel="noopener" aria-label="Instagram" data-ico="ig" hidden></a><a class="so" data-soc="facebook" target="_blank" rel="noopener" aria-label="Facebook" data-ico="fb" hidden></a></div></div>
+  </div>
+  <div class="tools">
+    <button class="ic" id="themeBtn" type="button" aria-label="Theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
+    </button>
+  </div>
+  <button class="btn mag sm" data-req data-i18n="order_service"></button>
+</div>
+  <div class="sbar wrap">
+    <nav id="menu"><a href="#top" data-i18n="n_home"></a><a href="#cats" id="navCats" data-i18n="n_cats" hidden></a><a href="#services" data-i18n="n_services"></a><a href="#new" data-i18n="n_new"></a><a href="#sell" data-i18n="n_sell"></a><a href="#pickup" data-i18n="n_pickup"></a><a href="#how" data-i18n="n_how"></a><a href="#contact" data-i18n="n_contact"></a></nav>
+    <div class="sbox" role="search">
+      <svg class="sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list" placeholder="ابحث عن خدمة أو منتج…">
+      <kbd class="sk">/</kbd><button type="button" class="sx" id="qx" aria-label="مسح" hidden>×</button>
+      <div class="sres" id="sres" role="listbox" hidden></div></div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="hero"><div class="grid-bg"></div><div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-in">
+    <div class="hero-t">
+      <h1 id="heroT"></h1>
+      <p class="lead" data-s="hero_subtitle"></p>
+      <div class="row"><a class="btn mag" href="#services" data-i18n="h_explore"></a><button class="btn ghost mag" data-req data-i18n="h_order"></button></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="par" style="--d:16"><div class="hlogo">
+        <div class="halo"></div><div class="conic"></div><div class="conic c2"></div>
+        <div class="orbit"><i style="--r:188px"><b><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 19h20"/></svg></b></i></div>
+        <div class="orbit o2"><i style="--r:188px"><b><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg></b></i></div>
+        <div class="orbit o3"><i style="--r:188px"><b><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></b></i></div>
+        <img class="mark" id="heroLogo" src="logo.webp" alt="Tec Aqaba">
+      </div></div>
+      <div class="par" style="--d:40"><div class="tile t1 fl f3"></div></div>
+      <div class="par" style="--d:30"><div class="tile t2 fl f2"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cats" class="sec" hidden><div class="wrap">
+  <h2 class="big rv" id="catsT"></h2>
+  <div class="cgal" id="cgal"></div>
+</div></section>
+
+<section id="services" class="sec"><div class="wrap">
+  <h2 class="big rv" data-s="services_title"></h2>
+  <div class="chips rv" id="chips" data-k="s"></div>
+  <div class="gal" id="grid"><p class="muted" data-i18n="loading"></p></div>
+</div></section>
+
+<section id="new" class="sec"><div class="wrap">
+  <span class="kick rv" data-i18n="cond_new"></span>
+  <h2 class="big rv" data-s="new_title"></h2>
+  <p class="lead rv" data-s="new_lead"></p>
+  <div class="chips rv" id="chips-n" data-k="n"></div>
+  <div class="gal" id="grid-n"><p class="muted" data-i18n="loading"></p></div>
+</div></section>
+
+<section id="used" class="sec alt"><div class="wrap">
+  <span class="kick used rv" data-i18n="cond_used"></span>
+  <h2 class="big rv" data-s="used_title"></h2>
+  <p class="lead rv" data-s="used_lead"></p>
+  <div class="chips rv" id="chips-u" data-k="u"></div>
+  <div class="gal" id="grid-u"><p class="muted" data-i18n="loading"></p></div>
+</div></section>
+
+<section id="sell" class="sec pk"><div class="wrap">
+  <span class="kick used rv">نشتري منك</span>
+  <h2 class="big rv" data-s="sell_title"></h2>
+  <p class="lead rv" data-s="sell_lead"></p>
+  <div class="pk-g">
+    <div class="rv">
+      <ul class="perks">
+        <li><b>1</b><div><strong>صوّر القطعة</strong><span>أضف حتى 5 صور واضحة من أكثر من زاوية.</span></div></li>
+        <li><b>2</b><div><strong>حدّد موقعك</strong><span>اضغط على الخريطة أو استخدم موقعك الحالي.</span></div></li>
+        <li><b>3</b><div><strong>ابعث التفاصيل</strong><span>بنراجع العرض ونرد عليك عبر واتساب.</span></div></li>
+      </ul>
+      <p class="hint">أمثلة على ما يمكنك عرضه:</p>
+      <div class="tags"><span>كرت شاشة</span><span>رام</span><span>معالج</span><span>مذربورد</span><span>SSD / هارد</span><span>باور سبلاي</span><span>كيس</span><span>شاشة</span><span class="gm">جهاز PlayStation</span><span class="gm">ايدات</span><span class="gm">ألعاب</span></div>
+    </div>
+    <form class="panel rv" id="sf" novalidate>
+      <div class="seg" role="radiogroup" aria-label="نوع القطعة">
+        <label><input type="radio" name="kind" value="pc" checked><span><i class="ics" data-ico="cpu"></i>قطع كمبيوتر</span></label>
+        <label><input type="radio" name="kind" value="playstation"><span><i class="ics" data-ico="gamepad"></i>بلايستيشن</span></label>
+      </div>
+      <div class="fg">
+        <label><span data-i18n="f_name"></span><input name="name" autocomplete="name" required></label>
+        <label><span data-i18n="f_phone"></span><input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required></label>
+        <label class="w2">اسم القطعة / الموديل<input name="item" placeholder="مثال: كرت شاشة GTX 1660 / ايد PS4" required></label>
+        <label>حالة القطعة<select name="cond"><option>ممتازة (كالجديدة)</option><option selected>جيدة</option><option>مقبولة</option><option>تحتاج صيانة</option><option>لا تعمل (للقطع فقط)</option></select></label>
+        <label>السعر المطلوب (د.أ) - اختياري<input name="price" type="text" inputmode="decimal" dir="ltr"></label>
+        <label class="w2">وصف القطعة<textarea name="description" rows="3" placeholder="مدة الاستخدام، المواصفات، أي عيوب، هل معها علبة أو ضمان…" required></textarea></label>
+      </div>
+      <label class="dz" id="dz"><i class="ics" data-ico="camera"></i><b>أضف صور القطعة</b><span>حتى 5 صور (يُنصح بصورة واضحة من كل زاوية)</span><input type="file" id="photos" accept="image/*" multiple></label>
+      <div class="thumbs" id="thumbs"></div>
+      <div data-lp data-req></div>
+      <label>وصف الموقع - اختياري<input name="address" placeholder="الحي، أقرب معلم…"></label>
+      <p class="err" role="alert"></p><button class="btn wa full" type="submit">أرسل التفاصيل عبر واتساب</button>
+      <p class="muted">بنرفع صورك بشكل آمن ونرسل رابطها مع موقعك داخل رسالة واتساب. لا يتم أي اتفاق قبل تأكيدنا لك.</p>
+    </form>
+  </div>
+</div></section>
+
+<section id="pickup" class="sec pk"><div class="wrap">
+  <h2 class="big rv" data-s="pickup_title" data-hide="hide_pickup_title"></h2>
+  <p class="lead rv" data-s="pickup_lead" data-hide="hide_pickup_lead"></p>
+  <div class="pk-g">
+    <div class="rv" id="pk-left"><div class="clk" data-hide="hide_pickup_clock"><span data-s="pickup_clk1"></span><em>←</em><span data-s="pickup_clk2"></span></div>
+      <p class="hrs" id="pkH" data-hide="hide_pickup_hours"></p><p class="note" data-s="pickup_note" data-hide="hide_pickup_note"></p>
+      <p class="fees" data-hide="hide_pickup_fees"><span data-i18n="pk_fee1"></span> <b data-s="pickup_fee"></b> &nbsp;•&nbsp; <span data-i18n="pk_fee2"></span> <b data-s="delivery_fee"></b></p></div>
+    <form class="panel rv" id="pk" data-hide="hide_pickup_form" novalidate>
+      <div class="fg">
+      <label><span data-i18n="f_name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="f_phone"></span><input name="phone" type="tel" inputmode="tel" dir="ltr" required autocomplete="tel"></label>
+      <label><span data-i18n="f_kind"></span><select name="kind"><option value="استلام الجهاز فقط" data-i18n="k1"></option><option value="صيانة" data-i18n="k2"></option><option value="إرجاع الجهاز" data-i18n="k3"></option><option value="استلام وإعادة توصيل" data-i18n="k4"></option></select></label>
+      <label><span data-i18n="f_area"></span><select name="area"></select></label>
+      <label class="w2"><span data-i18n="f_address"></span><textarea name="address" rows="2"></textarea></label>
+      <div data-lp class="w2"></div>
+      <label><span data-i18n="f_device"></span><input name="device" required></label>
+      <label><span data-i18n="f_model"></span><input name="model"></label>
+      <label class="w2"><span data-i18n="f_problem"></span><textarea name="problem" rows="2" required></textarea></label>
+      <label><span data-i18n="f_date"></span><input name="date" type="date"></label>
+      <label><span data-i18n="f_pref"></span><select name="pref"><option value="ليلاً (11م – 12ص)" data-i18n="p1"></option><option value="صباحاً (12ص – 11ص)" data-i18n="p2"></option><option value="ظهراً (11ص – 1ظ)" data-i18n="p3"></option></select></label>
+      <label class="chk w2"><input name="ret" type="checkbox"> <span data-i18n="f_ret"></span></label>
+      <label class="w2"><span data-i18n="f_notes"></span><textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <p class="err" role="alert"></p><button class="btn wa full" type="submit" data-i18n="send_pk"></button>
+    </form>
+  </div>
+</div></section>
+
+<section id="pricing" class="sec"><div class="wrap"><h2 class="big rv" data-s="pricing_title"></h2><div class="plist" id="plist"></div>
+  <p class="muted" data-i18n="price_note"></p></div></section>
+
+<section id="how" class="sec"><div class="wrap"><h2 class="big rv" data-s="how_title"></h2><div class="steps">
+  <div class="rv"><b>1</b><h3 data-i18n="s1h"></h3><p data-i18n="s1p"></p></div>
+  <div class="rv"><b>2</b><h3 data-i18n="s2h"></h3><p data-i18n="s2p"></p></div>
+  <div class="rv"><b>3</b><h3 data-i18n="s3h"></h3><p data-i18n="s3p"></p></div>
+  <div class="rv"><b>4</b><h3 data-i18n="s4h"></h3><p data-i18n="s4p"></p></div></div></div></section>
+
+<section id="contact" class="sec cta"><div class="wrap center"><h2 class="big rv" data-s="contact_title"></h2>
+  <p class="lead">📍 <span data-s="location"></span></p>
+  <div class="row c"><a class="btn wa mag" data-wa target="_blank" rel="noopener" data-i18n="wa_us"></a><button class="btn ghost mag" data-req data-i18n="order_service"></button></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><img class="flogo" id="footLogo" src="logo.webp" alt=""><b data-brand></b><p data-s="tagline"></p>
+  <p><span data-s="location"></span> • <span data-i18n="pk_foot"></span> <span data-s="pickup_hours"></span></p>
+  <div class="socs"><a class="so lg" data-soc="instagram" target="_blank" rel="noopener" hidden><i class="ics" data-ico="ig"></i>Instagram</a><a class="so lg" data-soc="facebook" target="_blank" rel="noopener" hidden><i class="ics" data-ico="fb"></i>Facebook</a></div><p>© <span id="yr"></span> <span data-brand></span></p></div></footer>
+<a class="fab" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 118 18.7z"/></svg></a>
+<div class="modal" id="rq" hidden><div class="sheet" role="dialog" aria-modal="true"><button class="x" id="rqx" aria-label="Close">×</button>
+  <h3 data-i18n="req_title"></h3><form id="rf" novalidate>
+  <label><span data-i18n="f_name2"></span><input name="name" required autocomplete="name"></label><label><span data-i18n="f_phone"></span><input name="phone" type="tel" inputmode="tel" dir="ltr" required autocomplete="tel"></label>
+  <label><span data-i18n="f_svc"></span><select name="svc"></select></label><p class="pr" id="rPrice"></p>
+  <label><span data-i18n="f_device_opt"></span><input name="device"></label>
+  <label><span data-i18n="f_mode"></span><select name="mode"><option value="خدمة عن بُعد" data-i18n="m1"></option><option value="زيارة الموقع" data-i18n="m2"></option><option value="استلام الجهاز" data-i18n="m3"></option><option value="استلام وإعادة توصيل" data-i18n="m4"></option><option value="استفسار فقط" data-i18n="m5"></option></select></label>
+  <label><span data-i18n="f_area"></span><select name="area"></select></label>
+  <div id="adr"><label><span data-i18n="f_address2"></span><textarea name="address" rows="2"></textarea></label><div data-lp></div></div>
+  <label><span data-i18n="f_notes"></span><textarea name="notes" rows="2"></textarea></label><p class="err" role="alert"></p>
+  <button class="btn wa full" type="submit" data-i18n="send_wa"></button><p class="muted" data-i18n="req_note"></p></form></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="i18n.js"></script><script src="supabase.js"></script><script src="main.js"></script>
+</body></html>
