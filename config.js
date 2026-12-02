@@ -1,7 +1,7 @@
 // الإعدادات الوحيدة المطلوبة في الكود: مفاتيح Supabase العامة (anon/publishable فقط)
 window.LT = {
-  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
-  SUPABASE_KEY: "YOUR-ANON-PUBLIC-KEY",
+  SUPABASE_URL: "https://boiwsobepdersnssbhgs.supabase.co",
+  SUPABASE_KEY: "sb_publishable_nPccaLIv4TIF_GccHGjrAQ_YMmw1GFQ",
   lang: "ar",
   // قيم احتياطية تظهر فقط إذا تعذر تحميل الإعدادات من قاعدة البيانات
   defaults: {
