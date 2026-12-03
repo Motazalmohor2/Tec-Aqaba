@@ -212,3 +212,21 @@ h1{
   .ccard .meta b{color:var(--lime);font-size:12px}
   .ccard .meta b::after{content:" ←"}
 }
+
+/* ===== نافذة طلب الخدمة: ترتيب أوضح + رجوع سهل ===== */
+.rqs{padding:0!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:92dvh}
+.rqs .rqh{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.rqs .rqh h3{margin:0;font-size:20px;line-height:1.3;flex:1}
+.rqb{display:inline-flex;align-items:center;gap:2px;height:42px;padding:0 14px 0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--tx);font:800 15px Tajawal,system-ui,sans-serif;cursor:pointer;flex:none}
+.rqb:active{transform:scale(.96)}
+.rqs form{padding:18px 20px 24px}
+.rqs form label{margin-bottom:14px}
+.rqs form textarea{resize:none}
+.rqs form .btn.full{position:sticky;bottom:10px;z-index:4;margin-top:6px}
+@media(max-width:600px){
+  .modal:has(.rqs){align-items:stretch}
+  .rqs{max-width:none;width:100%;height:100dvh;max-height:100dvh;border-radius:0!important;border:0}
+  .rqs .rqh{padding:max(12px,env(safe-area-inset-top)) 14px 12px}
+  .rqs form{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+  .rqs form .btn.full{bottom:calc(8px + env(safe-area-inset-bottom));min-height:54px;font-size:17px}
+}
