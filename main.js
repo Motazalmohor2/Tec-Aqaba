@@ -111,7 +111,7 @@ function setLang(){applyI18n();render();pickers.forEach(p=>p.refresh())}
 $$(".chips[data-k]").forEach(ch=>ch.onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=ch.dataset.k;act[k]=b.dataset.f;
   ch.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
   $$(SEC3[k].g+" .card").forEach(c=>{const ok=act[k]==="all"||c.dataset.c===act[k];c.hidden=!ok;if(ok){c.style.animation="none";c.offsetWidth;c.style.animation=""}})});
-$("#cats").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.cat)e.target.click()});
+
 
 /* ---------- details modal ---------- */
 const dt=document.createElement("div");dt.className="modal";dt.id="dt";dt.hidden=true;
