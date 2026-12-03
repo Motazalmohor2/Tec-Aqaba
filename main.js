@@ -70,12 +70,7 @@ function fillAreas(){const gs=LT.parseAreas(S.areas),has=gs.some(g=>g.items.leng
   $$("select[name=area]").forEach(sel=>{const lab=sel.closest("label");if(lab)lab.hidden=!has;const prev=sel.value;sel.innerHTML="";if(!has)return;
     gs.forEach(g=>{let host=sel;if(g.name){host=document.createElement("optgroup");host.label=g.name;sel.append(host)}g.items.forEach(a=>host.append(new Option(a,a)))});
     if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev})}
-function renderCats(){const vis=cats.filter(c=>svcs.some(s=>s.category_id===c.id)),has=vis.length>0;$("#cats").hidden=!has;$("#navCats").hidden=!has;if(!has)return;
-  $("#catsT").textContent=sv("section_categories_title");
-  $("#cgal").innerHTML=vis.map(c=>{const n=svcs.filter(s=>s.category_id===c.id).length,cs=cstyle(c.bg_color);
-    return `<article class="ccard${cs.cls}" data-cat="${c.id}" tabindex="0" role="button" style="--h:${cm[c.id].h};${cs.st}">
-    <div class="art">${c.image_url?`<img loading="lazy" alt="" src="${esc(c.image_url)}">`:ico(c.icon)}</div>
-    <h3>${esc(loc(c,"name"))}</h3><p>${esc(loc(c,"description"))}</p><div class="meta"><span>${n} ${t("d_items")}</span><b>${t("d_more")}</b></div></article>`}).join("")}
+function renderCats(){}
 const SEC3={s:{g:"#grid",c:"#chips",f:x=>x.kind!=="product",e:"no_svc"},
   n:{g:"#grid-n",c:"#chips-n",f:x=>x.kind==="product"&&x.condition!=="used",e:"soon_p"},
   u:{g:"#grid-u",c:"#chips-u",f:x=>x.kind==="product"&&x.condition==="used",e:"soon_p"}},act={s:"all",n:"all",u:"all"};

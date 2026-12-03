@@ -230,3 +230,19 @@ h1{
   .rqs form{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
   .rqs form .btn.full{bottom:calc(8px + env(safe-area-inset-bottom));min-height:54px;font-size:17px}
 }
+
+/* ===== الهيدر: الاسم + السوشال بنفس السطر، القائمة جنب الثيم، البحث بسطر لحاله ===== */
+.lt{flex-direction:row;align-items:center;gap:10px;min-width:0}
+.lt .soc{flex:none}
+.bn{white-space:nowrap}
+.tools{align-items:center}
+.tools .burger{width:42px;height:42px}
+@media(max-width:600px){
+  .nav-in{gap:8px}
+  .brand{gap:8px;min-width:0}
+  .lt{gap:7px}
+  .bn b{font-size:17px}
+  .so{width:26px;height:26px}.so svg{width:14px;height:14px}
+  .tools{gap:6px}
+  .sbar{padding-bottom:10px}
+}
