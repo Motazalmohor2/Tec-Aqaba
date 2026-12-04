@@ -32,7 +32,6 @@ async function load(){
   const[a,b,c]=await Promise.all([sb.from("categories").select("*").order("display_order"),sb.from("services").select("*").order("display_order"),sb.from("site_settings").select("key,value")]);
   if(a.error||b.error||c.error){toast("تعذر تحميل البيانات: "+(a.error||b.error||c.error).message,1);return}
   cats=a.data;svcs=b.data;S={};c.data.forEach(r=>S[r.key]=r.value);
-  const d=await sb.from("sell_requests").select("*").order("created_at",{ascending:false});sells=d.error?null:d.data;
 }
 async function saveSettings(obj){
   const rows=Object.entries(obj).map(([key,v])=>({key,value:v==null?"":String(v)}));
@@ -177,6 +176,7 @@ function renderTexts(){const p=$("#p-texts");const v={...LT.defaults,...S};if(!S
 const SS=[["new","جديد"],["contacted","تم التواصل"],["bought","تم الشراء"],["rejected","مرفوض"]],KL={pc:"قطع كمبيوتر",playstation:"بلايستيشن"};
 const waNum=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="962"+d.slice(1);return d};
 function renderSell(){const p=$("#p-sell"),tb=$("#tabs [data-t=sell]");
+  if(1){if(tb)tb.hidden=true;if(p)p.hidden=true;return}
   if(sells===null){tb.textContent="طلبات البيع";p.innerHTML=`<div class="hd"><h2>طلبات البيع</h2></div><p class="muted">جدول الطلبات غير موجود بعد. شغّل ملف supabase-all.sql المحدّث في Supabase ثم حدّث الصفحة.</p>`;return}
   const nn=sells.filter(r=>r.status==="new").length;tb.textContent=`طلبات البيع${nn?` (${nn})`:""}`;
   p.innerHTML=`<div class="hd"><h2>طلبات بيع القطع المستعملة</h2><button class="b" id="sref">تحديث</button></div>`+

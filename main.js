@@ -2,6 +2,33 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const {esc,fmt,ico,t,loc}=LT,D=document.documentElement;
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* ---------- الأقسام: تظهر فقط عند اختيارها ---------- */
+(()=>{
+const stage=$("#stage"),tiles=$("#tiles");if(!stage||!tiles)return;
+const DEF=[["services","خدمات الصيانة","صيانة وإصلاح وخدمات تقنية","wrench"],["new","منتجات جديدة","أجهزة وإكسسوارات","store"],["used","منتجات مستعملة","بأسعار مناسبة","desktop"],["sell","نشتري منك","الشراء من الناس","camera"],["pickup","استلام وصيانة","نستلم جهازك ونرجعه","laptop"],["pricing","الأسعار","أسعار واضحة","file"],["how","كيف نعمل","خطوات بسيطة","spark"],["contact","تواصل معنا","نرد عليك بسرعة","phone"]];
+let cur=null;
+const avail=()=>DEF.filter(d=>{const e=document.getElementById(d[0]);return e&&!e.hidden});
+function build(){tiles.innerHTML=avail().map(d=>`<button type="button" class="tl${cur===d[0]?" on":""}" role="tab" data-sec="${d[0]}" aria-selected="${cur===d[0]}"><i class="tli">${ico(d[3])}</i><span><b>${d[1]}</b><small>${d[2]}</small></span><em aria-hidden="true">▾</em></button>`).join("")}
+function closeSec(back){if(!cur)return;const e=document.getElementById(cur);e&&e.classList.remove("open");cur=null;build();
+  if(back!==false)$("#picker").scrollIntoView({behavior:"smooth",block:"start"});
+  if(location.hash&&!location.hash.startsWith("#svc-"))history.replaceState(null,"",location.pathname+location.search)}
+function openSec(id,scroll){const e=document.getElementById(id);if(!e||e.hidden||e.parentNode!==stage)return;
+  stage.querySelectorAll(":scope>section.open").forEach(s=>s.classList.remove("open"));
+  e.classList.add("open");cur=id;e.querySelectorAll(".rv").forEach(x=>x.classList.add("in"));build();
+  dispatchEvent(new Event("resize"));
+  if(scroll!==false)requestAnimationFrame(()=>e.scrollIntoView({behavior:"smooth",block:"start"}));
+  if(!location.hash.startsWith("#svc-"))history.replaceState(null,"","#"+id)}
+stage.querySelectorAll(":scope>section").forEach(s=>{const w=s.querySelector(".wrap");if(!w)return;
+  const b=document.createElement("button");b.type="button";b.className="stg-x";b.dataset.close="";b.innerHTML="إخفاء القسم <span aria-hidden=\"true\">✕</span>";w.prepend(b)});
+tiles.addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;b.dataset.sec===cur?closeSec():openSec(b.dataset.sec)});
+stage.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeSec()});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1),el=id&&document.getElementById(id);
+  if(el&&el.parentNode===stage){e.preventDefault();try{setMenu(false)}catch(x){}cur===id?el.scrollIntoView({behavior:"smooth",block:"start"}):openSec(id)}});
+new MutationObserver(()=>{if(cur){const e=document.getElementById(cur);if(!e||e.hidden)cur=null}build()}).observe(stage,{attributes:true,attributeFilter:["hidden"],subtree:true});
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&id!==cur&&document.getElementById(id)&&document.getElementById(id).parentNode===stage)openSec(id)});
+build();
+const h0=location.hash.slice(1);if(h0&&!h0.startsWith("svc-"))setTimeout(()=>openSec(h0),300);
+})();
 const S={...LT.defaults};let cats=[],svcs=[],cm={},loadErr=false;
 try{
   const [a,b,c]=await Promise.all([sb.from("categories").select("*").eq("is_active",true).order("display_order"),
@@ -187,47 +214,16 @@ const p=$("#pk");p.onsubmit=e=>{e.preventDefault();const ml=mapLink(p);if(!check
  if(p.notes.value)L.push(`ملاحظات: ${p.notes.value}`);
  L.push("","أعلم أن الاستلام من 11م إلى 1ظ ويؤكد الموعد عبر واتساب.");LT.go(LT.wa(S.whatsapp,L))};
 
-/* ---------- بيع القطع المستعملة: صور + خريطة + واتساب ---------- */
-const sf=$("#sf"),MAXI=5,files=[],phIn=$("#photos"),thumbs=$("#thumbs"),KIND={pc:"قطع كمبيوتر",playstation:"بلايستيشن"};
-const renderThumbs=()=>{thumbs.innerHTML=files.map((x,i)=>`<div class="th"><img alt="" src="${x.url}"><button type="button" data-rm="${i}" aria-label="حذف الصورة">×</button></div>`).join("")};
-phIn.onchange=()=>{let skipped=0;[...phIn.files].forEach(file=>{if(!/^image\//.test(file.type))return;if(files.length>=MAXI){skipped++;return}files.push({file,url:URL.createObjectURL(file)})});
- phIn.value="";renderThumbs();$("#dz").classList.remove("bad");sf.querySelector(".err").textContent=skipped?`الحد الأقصى ${MAXI} صور.`:""};
-thumbs.onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;const [x]=files.splice(+b.dataset.rm,1);URL.revokeObjectURL(x.url);renderThumbs()};
-async function bitmap(file){try{return await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){return await createImageBitmap(file)}}
-async function shrink(file){ // ضغط الصورة قبل الرفع
- try{const bm=await bitmap(file),k=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement("canvas");
-  c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();
-  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.8));if(b)return b;throw 0}
- catch(e){return file.size<=4.5e6&&/^image\/(jpeg|png|webp)$/.test(file.type)?file:null}}
-async function uploadImg(blob){const ext={"image/png":"png","image/webp":"webp"}[blob.type]||"jpg",id=crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2),
- name=`${id}.${ext}`,{error}=await sb.storage.from("sell-images").upload(name,blob,{contentType:blob.type||"image/jpeg",cacheControl:"3600"});if(error)throw error;
- return sb.storage.from("sell-images").getPublicUrl(name).data.publicUrl}
-sf.onsubmit=async e=>{e.preventDefault();const err=sf.querySelector(".err");
- if(!check(sf,["name","phone","item","description"]))return;
- const ml=mapLink(sf);
- if(!files.length){err.textContent="أضف صورة واحدة على الأقل للقطعة.";$("#dz").classList.add("bad");$("#dz").scrollIntoView({block:"center",behavior:"smooth"});return}
- if(!ml){err.textContent="حدد موقعك على الخريطة.";sf.querySelector("[data-lp]").scrollIntoView({block:"center",behavior:"smooth"});return}
- const btn=sf.querySelector("button[type=submit]"),t0=btn.textContent;btn.disabled=true;err.textContent="";err.style.color="";
- try{
-  btn.textContent="جاري رفع الصور…";
-  const urls=[];let failed=0;
-  await Promise.all(files.map(async(x,i)=>{try{const b=await shrink(x.file);if(!b)throw 0;urls[i]=await uploadImg(b)}catch(_){failed++}}));
-  const imgs=urls.filter(Boolean),kind=sf.kind.value,askP=sf.price.value.trim(),[lat,lng]=sf.elements.loc.value.split(",").map(Number);
-  btn.textContent="جاري التحضير…";
-  try{await sb.from("sell_requests").insert({name:sf.name.value.trim(),phone:sf.phone.value.trim(),kind,item:sf.item.value.trim(),condition_note:sf.cond.value,
-    asking_price:askP||null,description:sf.description.value.trim(),address:sf.address.value.trim()||null,lat:isFinite(lat)?lat:null,lng:isFinite(lng)?lng:null,images:imgs})}catch(_){}
-  const L=[head("عرض بيع قطعة مستعملة"),"",`الاسم: ${sf.name.value.trim()}`,`الهاتف: ${sf.phone.value.trim()}`,`النوع: ${KIND[kind]}`,`القطعة: ${sf.item.value.trim()}`,`الحالة: ${sf.cond.value}`];
-  if(askP)L.push(`السعر المطلوب: ${askP} د.أ`);L.push(`الوصف: ${sf.description.value.trim()}`,`الموقع على خرائط جوجل: ${ml}`);
-  if(sf.address.value.trim())L.push(`وصف الموقع: ${sf.address.value.trim()}`);
-  if(imgs.length)L.push("",`الصور (${imgs.length}):`,...imgs);
-  if(failed)L.push("",`ملاحظة: تعذر رفع ${failed} صورة، سأرسلها هنا في المحادثة.`);
-  L.push("","أرجو مراجعة العرض وتحديد سعر الشراء. شكراً.");
-  const url=LT.wa(S.whatsapp,L);location.href=url;
-  files.forEach(x=>URL.revokeObjectURL(x.url));files.length=0;renderThumbs();sf.reset();
-  err.style.color="var(--lime)";err.textContent=failed?`تم التحضير (تعذر رفع ${failed} صورة، أرسلها في المحادثة).`:"✓ تم تجهيز رسالتك في واتساب."}
- catch(x){console.error(x);err.textContent="حدث خطأ أثناء الإرسال. حاول مرة أخرى أو تواصل معنا عبر واتساب."}
- finally{btn.disabled=false;btn.textContent=t0}};
-sf.addEventListener("input",()=>{sf.querySelector(".err").style.color=""},true);
+/* ---------- نشتري منك: تفاصيل أساسية فقط ← واتساب مباشرة (بدون رفع صور وبدون حفظ بيانات) ---------- */
+const sf=$("#sf"),KIND={pc:"قطع كمبيوتر",playstation:"بلايستيشن"};
+sf.onsubmit=e=>{e.preventDefault();const err=sf.querySelector(".err");err.textContent="";err.style.color="";
+ if(!check(sf,["name","phone","item"]))return;
+ const ml=mapLink(sf),kind=sf.kind.value,askP=sf.price.value.trim(),note=sf.notes.value.trim(),addr=sf.address.value.trim();
+ const L=[head("عرض بيع قطعة مستعملة"),"",`الاسم: ${sf.name.value.trim()}`,`الهاتف: ${sf.phone.value.trim()}`,`النوع: ${KIND[kind]}`,`القطعة: ${sf.item.value.trim()}`,`الحالة: ${sf.cond.value}`];
+ if(askP)L.push(`السعر المطلوب: ${askP} د.أ`);if(note)L.push(`ملاحظات: ${note}`);
+ if(ml)L.push(`الموقع على خرائط جوجل: ${ml}`);if(addr)L.push(`وصف الموقع: ${addr}`);
+ L.push("","سأرسل صور القطعة (حتى 5 صور) هنا في المحادثة.","أرجو مراجعة العرض وتحديد سعر الشراء. شكراً.");
+ const url=LT.wa(S.whatsapp,L);sf.reset();LT.go(url)};
 
 /* ---------- smart search ---------- */
 const norm=x=>String(x||"").toLowerCase().replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
@@ -294,33 +290,4 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 applyTheme();applyBg();
 setLang();
 {const h=location.hash.match(/^#svc-(.+)$/);if(h)showSvc(h[1])}
-})();
-
-
-/* ---------- الأقسام: تظهر فقط عند اختيارها ---------- */
-(()=>{
-const stage=$("#stage"),tiles=$("#tiles");if(!stage||!tiles)return;
-const DEF=[["services","خدماتنا","صيانة وخدمات تقنية","wrench"],["new","منتجات جديدة","أجهزة وإكسسوارات","store"],["used","منتجات مستعملة","بأسعار مناسبة","desktop"],["sell","نشتري منك","بيع قطعك المستعملة","camera"],["pickup","استلام وصيانة","نستلم جهازك ونرجعه","laptop"],["pricing","الأسعار","أسعار واضحة","file"],["how","كيف نعمل","خطوات بسيطة","spark"],["contact","تواصل معنا","نرد عليك بسرعة","phone"]];
-let cur=null;
-const avail=()=>DEF.filter(d=>{const e=document.getElementById(d[0]);return e&&!e.hidden});
-function build(){tiles.innerHTML=avail().map(d=>`<button type="button" class="tl${cur===d[0]?" on":""}" role="tab" data-sec="${d[0]}" aria-selected="${cur===d[0]}"><i class="tli">${ico(d[3])}</i><span><b>${d[1]}</b><small>${d[2]}</small></span><em aria-hidden="true">▾</em></button>`).join("")}
-function closeSec(back){if(!cur)return;const e=document.getElementById(cur);e&&e.classList.remove("open");cur=null;build();
-  if(back!==false)$("#picker").scrollIntoView({behavior:"smooth",block:"start"});
-  if(location.hash&&!location.hash.startsWith("#svc-"))history.replaceState(null,"",location.pathname+location.search)}
-function openSec(id,scroll){const e=document.getElementById(id);if(!e||e.hidden||e.parentNode!==stage)return;
-  stage.querySelectorAll(":scope>section.open").forEach(s=>s.classList.remove("open"));
-  e.classList.add("open");cur=id;e.querySelectorAll(".rv").forEach(x=>x.classList.add("in"));build();
-  dispatchEvent(new Event("resize"));
-  if(scroll!==false)requestAnimationFrame(()=>e.scrollIntoView({behavior:"smooth",block:"start"}));
-  if(!location.hash.startsWith("#svc-"))history.replaceState(null,"","#"+id)}
-stage.querySelectorAll(":scope>section").forEach(s=>{const w=s.querySelector(".wrap");if(!w)return;
-  const b=document.createElement("button");b.type="button";b.className="stg-x";b.dataset.close="";b.innerHTML="إخفاء القسم <span aria-hidden=\"true\">✕</span>";w.prepend(b)});
-tiles.addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;b.dataset.sec===cur?closeSec():openSec(b.dataset.sec)});
-stage.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeSec()});
-document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1),el=id&&document.getElementById(id);
-  if(el&&el.parentNode===stage){e.preventDefault();try{setMenu(false)}catch(x){}cur===id?el.scrollIntoView({behavior:"smooth",block:"start"}):openSec(id)}});
-new MutationObserver(()=>{if(cur){const e=document.getElementById(cur);if(!e||e.hidden)cur=null}build()}).observe(stage,{attributes:true,attributeFilter:["hidden"],subtree:true});
-addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&id!==cur&&document.getElementById(id)&&document.getElementById(id).parentNode===stage)openSec(id)});
-build();
-const h0=location.hash.slice(1);if(h0&&!h0.startsWith("svc-"))setTimeout(()=>openSec(h0),300);
 })();
