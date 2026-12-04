@@ -47,7 +47,7 @@ function initPicker(root){
   root.innerHTML=`<div class="lp"><span><b data-i18n="lp_label"></b> <em data-i18n="lp_opt"></em></span>
    <div class="lpb"><button type="button" class="btn ghost" data-m data-i18n="lp_map"></button><button type="button" class="btn ghost" data-g data-i18n="lp_gps"></button><button type="button" class="btn ghost" data-c hidden data-i18n="lp_clear"></button></div>
    <div class="lpm" hidden></div><p class="lph" hidden data-i18n="lp_hint"></p><p class="lpi"></p><p class="lpe"></p><input type="hidden" name="loc"></div>`;
-  const q=s=>root.querySelector(s),mapEl=q(".lpm"),inp=q("[name=loc]");let map,mk,pos=null;if(root.hasAttribute("data-req"))q("em").hidden=true;
+  const q=s=>root.querySelector(s),mapEl=q(".lpm"),inp=q("[name=loc]");let map,mk,pos=null;if(root.hasAttribute("data-lreq"))q("em").hidden=true;
   const info=()=>{q(".lpe").textContent="";if(!pos){q(".lpi").innerHTML="";q("[data-c]").hidden=true;inp.value="";return}
     inp.value=pos.join(",");q(".lpi").innerHTML=`📍 ${esc(t("lp_picked"))} <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${pos[0]},${pos[1]}">${esc(t("lp_open"))}</a>`;q("[data-c]").hidden=false};
   const set=(p,fly)=>{pos=p;if(map){if(!mk){mk=L.marker(p,{draggable:true}).addTo(map);mk.on("dragend",()=>{const l=mk.getLatLng();set([+l.lat.toFixed(6),+l.lng.toFixed(6)])})}else mk.setLatLng(p);if(fly)map.setView(p,16)}info()};
@@ -208,7 +208,6 @@ sf.onsubmit=async e=>{e.preventDefault();const err=sf.querySelector(".err");
  if(!files.length){err.textContent="أضف صورة واحدة على الأقل للقطعة.";$("#dz").classList.add("bad");$("#dz").scrollIntoView({block:"center",behavior:"smooth"});return}
  if(!ml){err.textContent="حدد موقعك على الخريطة.";sf.querySelector("[data-lp]").scrollIntoView({block:"center",behavior:"smooth"});return}
  const btn=sf.querySelector("button[type=submit]"),t0=btn.textContent;btn.disabled=true;err.textContent="";err.style.color="";
- const w=window.open("","_blank"); // نفتح النافذة الآن ضمن ضغطة المستخدم حتى لا يحجبها المتصفح بعد الرفع
  try{
   btn.textContent="جاري رفع الصور…";
   const urls=[];let failed=0;
@@ -223,10 +222,10 @@ sf.onsubmit=async e=>{e.preventDefault();const err=sf.querySelector(".err");
   if(imgs.length)L.push("",`الصور (${imgs.length}):`,...imgs);
   if(failed)L.push("",`ملاحظة: تعذر رفع ${failed} صورة، سأرسلها هنا في المحادثة.`);
   L.push("","أرجو مراجعة العرض وتحديد سعر الشراء. شكراً.");
-  const url=LT.wa(S.whatsapp,L);if(w&&!w.closed)w.location.href=url;else location.href=url;
+  const url=LT.wa(S.whatsapp,L);location.href=url;
   files.forEach(x=>URL.revokeObjectURL(x.url));files.length=0;renderThumbs();sf.reset();
   err.style.color="var(--lime)";err.textContent=failed?`تم التحضير (تعذر رفع ${failed} صورة، أرسلها في المحادثة).`:"✓ تم تجهيز رسالتك في واتساب."}
- catch(x){console.error(x);if(w)w.close();err.textContent="حدث خطأ أثناء الإرسال. حاول مرة أخرى أو تواصل معنا عبر واتساب."}
+ catch(x){console.error(x);err.textContent="حدث خطأ أثناء الإرسال. حاول مرة أخرى أو تواصل معنا عبر واتساب."}
  finally{btn.disabled=false;btn.textContent=t0}};
 sf.addEventListener("input",()=>{sf.querySelector(".err").style.color=""},true);
 
@@ -295,4 +294,33 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
 applyTheme();applyBg();
 setLang();
 {const h=location.hash.match(/^#svc-(.+)$/);if(h)showSvc(h[1])}
+})();
+
+
+/* ---------- الأقسام: تظهر فقط عند اختيارها ---------- */
+(()=>{
+const stage=$("#stage"),tiles=$("#tiles");if(!stage||!tiles)return;
+const DEF=[["services","خدماتنا","صيانة وخدمات تقنية","wrench"],["new","منتجات جديدة","أجهزة وإكسسوارات","store"],["used","منتجات مستعملة","بأسعار مناسبة","desktop"],["sell","نشتري منك","بيع قطعك المستعملة","camera"],["pickup","استلام وصيانة","نستلم جهازك ونرجعه","laptop"],["pricing","الأسعار","أسعار واضحة","file"],["how","كيف نعمل","خطوات بسيطة","spark"],["contact","تواصل معنا","نرد عليك بسرعة","phone"]];
+let cur=null;
+const avail=()=>DEF.filter(d=>{const e=document.getElementById(d[0]);return e&&!e.hidden});
+function build(){tiles.innerHTML=avail().map(d=>`<button type="button" class="tl${cur===d[0]?" on":""}" role="tab" data-sec="${d[0]}" aria-selected="${cur===d[0]}"><i class="tli">${ico(d[3])}</i><span><b>${d[1]}</b><small>${d[2]}</small></span><em aria-hidden="true">▾</em></button>`).join("")}
+function closeSec(back){if(!cur)return;const e=document.getElementById(cur);e&&e.classList.remove("open");cur=null;build();
+  if(back!==false)$("#picker").scrollIntoView({behavior:"smooth",block:"start"});
+  if(location.hash&&!location.hash.startsWith("#svc-"))history.replaceState(null,"",location.pathname+location.search)}
+function openSec(id,scroll){const e=document.getElementById(id);if(!e||e.hidden||e.parentNode!==stage)return;
+  stage.querySelectorAll(":scope>section.open").forEach(s=>s.classList.remove("open"));
+  e.classList.add("open");cur=id;e.querySelectorAll(".rv").forEach(x=>x.classList.add("in"));build();
+  dispatchEvent(new Event("resize"));
+  if(scroll!==false)requestAnimationFrame(()=>e.scrollIntoView({behavior:"smooth",block:"start"}));
+  if(!location.hash.startsWith("#svc-"))history.replaceState(null,"","#"+id)}
+stage.querySelectorAll(":scope>section").forEach(s=>{const w=s.querySelector(".wrap");if(!w)return;
+  const b=document.createElement("button");b.type="button";b.className="stg-x";b.dataset.close="";b.innerHTML="إخفاء القسم <span aria-hidden=\"true\">✕</span>";w.prepend(b)});
+tiles.addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;b.dataset.sec===cur?closeSec():openSec(b.dataset.sec)});
+stage.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeSec()});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1),el=id&&document.getElementById(id);
+  if(el&&el.parentNode===stage){e.preventDefault();try{setMenu(false)}catch(x){}cur===id?el.scrollIntoView({behavior:"smooth",block:"start"}):openSec(id)}});
+new MutationObserver(()=>{if(cur){const e=document.getElementById(cur);if(!e||e.hidden)cur=null}build()}).observe(stage,{attributes:true,attributeFilter:["hidden"],subtree:true});
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&id!==cur&&document.getElementById(id)&&document.getElementById(id).parentNode===stage)openSec(id)});
+build();
+const h0=location.hash.slice(1);if(h0&&!h0.startsWith("svc-"))setTimeout(()=>openSec(h0),300);
 })();

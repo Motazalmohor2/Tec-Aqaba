@@ -1,7 +1,7 @@
 // الإعدادات الوحيدة المطلوبة في الكود: مفاتيح Supabase العامة (anon/publishable فقط)
 window.LT = {
-  SUPABASE_URL: "https://boiwsobepdersnssbhgs.supabase.co",
-  SUPABASE_KEY: "sb_publishable_nPccaLIv4TIF_GccHGjrAQ_YMmw1GFQ",
+  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
+  SUPABASE_KEY: "YOUR-ANON-PUBLIC-KEY",
   lang: "ar",
   // قيم احتياطية تظهر فقط إذا تعذر تحميل الإعدادات من قاعدة البيانات
   defaults: {
@@ -46,5 +46,5 @@ window.LT = {
   fmt(s){ const p=s.price,t=LT.t; return {fixed:LT.money(p),starting:`${t("from")} ${LT.money(p)}`,free:t("free"),inspection:t("insp"),custom:t("custom")}[s.price_type]||""; },
   esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); },
   wa(num,lines){ return `https://wa.me/${String(num).replace(/\D/g,"")}?text=${encodeURIComponent(lines.join("\n"))}`; },
-  go(u){ const w=window.open(u,"_blank"); if(!w) location.href=u; }
+  go(u){ location.href=u; }
 };

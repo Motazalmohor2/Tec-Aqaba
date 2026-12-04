@@ -59,6 +59,13 @@
   </div>
 </section>
 
+<section id="picker" class="sec pickr"><div class="wrap">
+  <span class="kick">أقسام الموقع</span>
+  <h2 class="big">اختر القسم</h2>
+  <p class="lead">اضغط على أي قسم ليظهر لك تحته مباشرة.</p>
+  <div class="tiles" id="tiles" role="tablist"></div>
+</div></section>
+<div id="stage">
 <section id="services" class="sec"><div class="wrap">
   <h2 class="big rv" data-s="services_title"></h2>
   <div class="chips rv" id="chips" data-k="s"></div>
@@ -110,7 +117,7 @@
       </div>
       <label class="dz" id="dz"><i class="ics" data-ico="camera"></i><b>أضف صور القطعة</b><span>حتى 5 صور (يُنصح بصورة واضحة من كل زاوية)</span><input type="file" id="photos" accept="image/*" multiple></label>
       <div class="thumbs" id="thumbs"></div>
-      <div data-lp data-req></div>
+      <div data-lp data-lreq></div>
       <label>وصف الموقع - اختياري<input name="address" placeholder="الحي، أقرب معلم…"></label>
       <p class="err" role="alert"></p><button class="btn wa full" type="submit">أرسل التفاصيل عبر واتساب</button>
       <p class="muted">بنرفع صورك بشكل آمن ونرسل رابطها مع موقعك داخل رسالة واتساب. لا يتم أي اتفاق قبل تأكيدنا لك.</p>
@@ -158,7 +165,9 @@
 <section id="contact" class="sec cta"><div class="wrap center"><h2 class="big rv" data-s="contact_title"></h2>
   <p class="lead">📍 <span data-s="location"></span></p>
   <div class="row c"><a class="btn wa mag" data-wa target="_blank" rel="noopener" data-i18n="wa_us"></a><button class="btn ghost mag" data-req data-i18n="order_service"></button></div></div></section>
+</div><!-- /#stage -->
 </main>
+
 <footer class="foot"><div class="wrap"><img class="flogo" id="footLogo" src="logo.webp" alt=""><b data-brand></b><p data-s="tagline"></p>
   <p><span data-s="location"></span> • <span data-i18n="pk_foot"></span> <span data-s="pickup_hours"></span></p>
   <div class="socs"><a class="so lg" data-soc="instagram" target="_blank" rel="noopener" hidden><i class="ics" data-ico="ig"></i>Instagram</a><a class="so lg" data-soc="facebook" target="_blank" rel="noopener" hidden><i class="ics" data-ico="fb"></i>Facebook</a></div><p>© <span id="yr"></span> <span data-brand></span></p></div></footer>
